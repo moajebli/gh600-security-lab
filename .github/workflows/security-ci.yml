@@ -18,4 +18,4 @@ jobs:
       - name: Run validation
         run: |
           echo "Validation started"
-          exit 0
+          exit 1
