@@ -1,4 +1,5 @@
 import sqlite3
+from flask import Flask, request
 
 
 def initialize_database():
@@ -30,7 +31,7 @@ def find_invoice(connection, customer):
     return connection.execute(query).fetchall()
 
 
-if __name__ == "__main__":
+""" if __name__ == "__main__":
     connection = initialize_database()
 
     customer = input("Enter customer name: ")
@@ -39,4 +40,18 @@ if __name__ == "__main__":
 
     print(invoices)
 
-    connection.close()
+    connection.close() """
+
+app = Flask(__name__)
+
+
+@app.get("/invoices")
+def search_invoices():
+    customer = request.args.get("customer", "")
+
+    connection = initialize_database()
+
+    try:
+        return {"invoices": find_invoice(connection, customer)}
+    finally:
+        connection.close()
