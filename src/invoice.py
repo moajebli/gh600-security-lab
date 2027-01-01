@@ -25,10 +25,14 @@ def initialize_database():
     return connection
 
 
-def find_invoice(connection, customer):
-    query = f"SELECT * FROM invoices WHERE customer = '{customer}'"
+# def find_invoice(connection, customer):
+#     query = f"SELECT * FROM invoices WHERE customer = '{customer}'"
 
-    return connection.execute(query).fetchall()
+#     return connection.execute(query).fetchall()
+def find_invoice(connection, customer):
+    query = "SELECT * FROM invoices WHERE customer = ?"
+
+    return connection.execute(query, (customer,)).fetchall()
 
 
 """ if __name__ == "__main__":
